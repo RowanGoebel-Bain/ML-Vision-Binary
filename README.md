@@ -1,17 +1,31 @@
-ML Binary Classification Aurora Borealis Detection
-In this project I use data produced by Skycameras of  various Maine cities to train this model on whether auroa borealis is visible in the sky using tensorflow. It is programmed to recieve a live feed from the cameras local to Bethel and deliver an alert when Auroras are visible. There have been subsequent iterations of model refining with new training data created by flagging and retraining on its mistakes. 99% accuracy was obtained by the recent model. View the code in ML-Vision-Binary
+# Aurora Borealis Detection Using Deep Learning
 
+## 📌 Problem Statement
+Identifying the Aurora Borealis in night sky imagery can be challenging due to light pollution, cloud cover, and varying geographic visibility. This project leverages computer vision and deep learning to automate the detection of the Aurora Borealis using live skycamera data from various cities in Maine. 
 
-Clustering Stars by Metallicity
-In this project we draw stellar data LAMOST's data release 9, and inspect the stellar chemistry to anomalous behavior with respect to elemental composition. The code for comparing different alpha elements (C, Ca, N, Ni Mg< Al) is located inclustering2 and anomalous correlations appear in artificial Clusters&result figs.
-<img src="https://github.com/user-attachments/assets/f82e552d-1c23-4a69-86aa-da1c7663a672" alt="image" width="571" height="453" style="float: right; margin-left: 20px; margin-bottom: 20px;">
-Heat Map of where data points come from in the sky. These data display the origin of the starts in the dataset.
+The primary use-case includes analyzing a live feed from skycameras local to Bethel, Maine, and automatically delivering an alert (email) whenever an Aurora is visible.
 
-<img src="https://github.com/user-attachments/assets/1e48ce8d-b75c-4b6c-ab2e-ef915842c11b" alt="image" width="703" height="545" style="float: right; margin-left: 20px; margin-bottom: 20px;">
-With these stars we compared their metal content (Fe/H) to several alpha elements that are formed by fusion. By comparing anomalies of each element- such as 7, the gray outliers of Carbon poor stars in this figure- I created a figure to describe which anomalies of alpha elements coorelate with eachother which is shown below. Preceding the final figure, there are 5 other charts not included here that provide outliers for each of the alpha elements
+## 🛠️ Tech Stack
+- **Deep Learning Framework:** TensorFlow / Keras (CNNs)
+- **Language:** Python
+- **Data Source:** Maine Skycameras (Bethel, ME)
 
-<img src="https://github.com/user-attachments/assets/9dd7fdf2-9861-49a9-8ac6-d642a4033143" alt="image" width="870" height="545" style="float: right; margin-left: 20px; margin-bottom: 20px;">
-Here we see which pairs of alpha elements coorelate with eachother in their anomalies. With expected values being calculated by the probability of how many stars in the dataset fall into both anomalous groups, I compare this to the actual count of of data that fell into each category. We are left with a % change of what elements are anomalous together compared to the random distribution.
+## 🧠 Model Architecture & Training
+This binary classification model was originally trained on sky images categorized into "Aurora" and "No Aurora." 
+- **Iterative Refinement:** After initial training, the model's mistakes (false positives/negatives) were manually flagged. These edge-cases were fed back into the training pipeline to vastly improve real-world robustness.
+- **Results:** Following these iterative improvements, the most recent model achieves **~99% accuracy** on the test dataset.
 
-<img src="https://github.com/user-attachments/assets/bbb419ce-0b81-450f-b4bd-d8368a8d397e" alt="image" width="1072" height="495" style="float: right; margin-left: 20px; margin-bottom: 20px;">
-expiramented with three dimensional visualizations but didnt end up doingwork heavily with it in this project
+## 🚀 Usage
+
+### 1. Training the Model
+To re-train the model or fine-tune it with new image data, use the main CNN training script:
+```bash
+python "EditCNN (2).py"
+```
+
+### 2. Live Feed & Alerts
+To run the live detection pipeline which continuously monitors the skycamera feed:
+```bash
+python LiveFeedGould.py
+```
+*(Ensure that your alert integrations are properly configured in the script before running the live feed).*
